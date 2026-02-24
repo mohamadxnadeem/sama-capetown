@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 // import logoheader from "../../assets/images/logo/1.svg";
-import logodark from "../../assets/images/logo/1.svg";
+import logodark from "../../assets/images/logo/freedom_logo.avif";
 
 const Header = () => {
   const headerRef = useRef(null);
@@ -106,7 +106,7 @@ const Header = () => {
         }
 
         .header.scrolled {
-          background: linear-gradient(135deg, #0b5b33 0%, #063e23 100%);
+          background: linear-gradient(135deg, #7d0000 0%, #600000 100%);
           padding: 0px 0;
           border-bottom: none;
           box-shadow: 0 4px 12px rgba(0,0,0,0.2);
@@ -127,13 +127,15 @@ const Header = () => {
 
         /* LOGO */
         .logo-img {
-          height: 100px;
+      height: 70px;
+      margin:20px
           lenght: auto;
 
           transition: height 0.3s ease;
         }
         .header.scrolled .logo-img {
-          height: 100px;
+          height: 70px;
+          margin: 20px
         }
 
         /* WHATSAPP BUTTON */
@@ -192,7 +194,7 @@ const Header = () => {
           left: -280px;
           width: 260px;
           height: 100%;
-          background: #0b5b33;
+          background: #600000;
           padding: 40px 22px;
           transition: left 0.35s ease;
           box-shadow: 5px 0 16px rgba(0,0,0,0.25);

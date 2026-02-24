@@ -193,7 +193,7 @@
   display: inline-block;
   width: 100%; /* Ensure the button takes up the full width */
 
-  border: 2px solid #197048;
+  border: 2px solid #197048; 
   color:#fff;
   box-sizing: border-box;
   padding: 11px 35px;
@@ -209,8 +209,8 @@
   display: inline-block;
   margin-top: 20px;
   margin-bottom: 20px;
-  background-color: #197048;
-  border: 2px solid #197048;
+  background-color: #600000;
+  border: 2px solid #600000;
   color:#fff;
   box-sizing: border-box;
   padding: 11px 35px;
@@ -352,16 +352,16 @@
 
 
 .sc-button.loadmore {
-  background-color: #197048;
-  border: 2px solid #197048;
+  background-color: #600000;
+  border: 2px solid #600000;
   padding: 14px 40px;
   position: relative;
 }
 
 .sc-button.loadmore:hover {
-  border-color: #1d3abd;
+  border-color: #600000;
   outline: 0 none;
-  background: #1d3abd;
+  background: #600000;
 }
 
 .is_dark .sc-button.loadmore {
@@ -1251,8 +1251,8 @@
 
 .sc-button.fl-button.pri-3:hover,
 .sc-button.style-place-bid.fl-button.pri-3:hover {
-  border-color:#0B3E27;
-  background:  #0B3E27
+  border-color:#600000;
+  background:  #600000;
 }
 
 .is_dark .sc-button.style-place-bid.fl-button.pri-3:hover {

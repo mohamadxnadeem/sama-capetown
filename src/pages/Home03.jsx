@@ -3,9 +3,9 @@ import styled, { createGlobalStyle } from "styled-components";
 import { Helmet } from "react-helmet";
 import Header from "../components/header/Header";
 import Slider from "../components/slider/Slider";
-import heroSliderData from "../assets/fake-data/data-slider-3";
+import heroSliderData from "../assets/fake-data/data-slider-3"; // swap to Vietnam/teaching images if you have them
 import ImageBar from "../components/ImageBar";
-import Packages from "../components/Packages";
+import Packages from "../components/Packages"; // ideally rename to Programs later, but not required
 import TestimonialCarousel from "../components/TestimonialCarousel";
 import Footer from "../components/footer/Footer";
 import emailjs from "emailjs-com";
@@ -42,7 +42,7 @@ const Title = styled.h2`
 
 const Subtitle = styled.p`
   text-align: center;
-  max-width: 700px;
+  max-width: 760px;
   margin: 0 auto 30px auto;
   font-size: 17px;
   color: #555;
@@ -51,7 +51,7 @@ const Subtitle = styled.p`
 const BulletList = styled.ul`
   list-style: none;
   padding: 0;
-  max-width: 700px;
+  max-width: 760px;
   margin: 0 auto 40px auto;
   text-align: left;
 
@@ -76,7 +76,7 @@ const Home03 = () => {
   const [formData, setFormData] = useState({
     name: "",
     message: "",
-    serviceType: "Full Package Enquiry",
+    serviceType: "Vietnam Teaching + Visa Support Enquiry",
     email: "",
   });
 
@@ -117,28 +117,33 @@ const Home03 = () => {
   const faqData = [
     {
       key: "0",
-      title: "Is Cape Town safe?",
-      text: "Cape Town is a safe city when you know where to go. Traveling with a trusted guide helps you explore confidently while discovering hidden local gems.",
+      title: "How much can I earn teaching English in Vietnam?",
+      text:
+        "Many South Africans earn around R50,000–R70,000+ per month depending on experience, hours, location, and the school. We’ll match you with roles that fit your goals and help you understand the full pay structure before you sign anything.",
     },
     {
       key: "1",
-      title: "When is the best time to visit?",
-      text: "September through May offers the best weather — warm days, blue skies, and vibrant outdoor energy everywhere you go.",
+      title: "Do I need a degree or teaching experience?",
+      text:
+        "Not always. Requirements depend on the school and visa pathway. Some roles prefer a degree, while others accept strong English ability plus a TEFL certificate. We’ll guide you on the best route based on your profile.",
     },
     {
       key: "2",
-      title: "How do I get from the airport to the city?",
-      text: "Book your airport transfer with us for a smooth, professional experience. Your driver will meet you right at arrivals.",
+      title: "Do you handle the work visa and immigration process?",
+      text:
+        "Yes — we assist with the step-by-step immigration process (documents, school paperwork, and the correct visa/work permit guidance). You’ll know exactly what you need, when you need it, and how to get it done correctly.",
     },
     {
       key: "3",
-      title: "What are the best neighborhoods to stay in?",
-      text: "Camps Bay, Sea Point, Stellenbosch, and De Waterkant are among the most loved areas — each offering its own unique charm and views.",
+      title: "How long does the process take?",
+      text:
+        "Timelines vary depending on documents and school start dates. During your consultation we’ll map out a clear timeline and checklist so you can plan your move confidently.",
     },
     {
       key: "4",
-      title: "What local dishes should I try?",
-      text: "Try Cape Malay cuisine — bobotie, koeksisters, and a classic gatsby. You’ll thank us later.",
+      title: "Where will I live and will you help with accommodation?",
+      text:
+        "We can advise on safe, popular expat areas and help you plan your first month (where to stay, how to set up SIM/banking, and what to expect in your city). Many teachers start with short-term accommodation and then choose a longer lease once settled.",
     },
   ];
 
@@ -146,26 +151,24 @@ const Home03 = () => {
     <div className="home-3">
       <GlobalStyle />
       <Helmet>
-        <title>
-          Luxury Cape Town Travel Packages | Private Tours & Chauffeur Service
-        </title>
+        <title>Teach English in Vietnam | South Africans Earn R60k+ Monthly + Visa Support</title>
         <meta
           name="description"
-          content="Book your dream Cape Town holiday with exclusive 5-star stays, private chauffeur tours, and personalized itineraries. Stress-free luxury travel, tailored to you."
+          content="South Africans wanted: teach English in Vietnam and earn around R60,000+ per month. We help with job placement, TEFL guidance, visa & immigration support, and relocation planning."
         />
         <meta
           property="og:title"
-          content="Luxury Travel Packages in Cape Town | Private Chauffeur & Tours"
+          content="Teach English in Vietnam | South Africans Earn R60k+ Monthly"
         />
         <meta
           property="og:description"
-          content="Discover Cape Town in style. From private airport transfers to luxury villas and guided tours — our team plans everything for you."
+          content="Get placed with reputable schools in Vietnam. Visa & immigration guidance included, plus relocation support so you can move with confidence."
         />
         <meta
           property="og:image"
-          content="https://www.whycapetown.com/your-cover-image.jpg"
+          content="https://www.yourdomain.com/your-cover-image.jpg"
         />
-        <meta property="og:url" content="https://www.whycapetown.com" />
+        <meta property="og:url" content="https://www.yourdomain.com" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
@@ -173,20 +176,20 @@ const Home03 = () => {
       <Slider data={heroSliderData} />
       <ImageBar />
 
-      {/* 🏖 Intro Section */}
+      {/* 🇻🇳 Intro Section */}
       <Section>
-        <Title>Plan Your Luxury Trip to Cape Town</Title>
+        <Title>Teach English in Vietnam & Earn Around R60,000+ Per Month</Title>
         <Subtitle>
-          Let our team handle every detail — from 5-star hotels and private
-          chauffeurs to curated experiences across the Cape. Sit back, relax,
-          and enjoy a trip designed entirely for you.
+          We help South Africans get placed in reputable English teaching roles in Vietnam — with support
+          for TEFL, immigration paperwork, and relocation planning. No confusion. No guesswork. Just a clear
+          step-by-step path to working legally and earning well.
         </Subtitle>
 
         <BulletList>
-          <li>Exclusive rates at top-rated hotels and villas</li>
-          <li>Private chauffeurs and expert local guides</li>
-          <li>Tailored itineraries built around your interests</li>
-          <li>24/7 assistance while you’re in Cape Town</li>
+          <li>Job placement support with reputable schools</li>
+          <li>Guidance on TEFL certification (fast + affordable options)</li>
+          <li>Visa & immigration process assistance (documents + steps)</li>
+          <li>Relocation support: safe areas, cost of living, settling in</li>
         </BulletList>
 
         <Suspense fallback={<div>Loading testimonials...</div>}>
@@ -211,11 +214,11 @@ const Home03 = () => {
                           color: "#111",
                         }}
                       >
-                        Thank You!
+                        You’re In!
                       </h2>
                       <p style={{ fontSize: "16px", color: "#444" }}>
-                        We’ve received your enquiry. Our team will contact you
-                        soon with your personalized Cape Town itinerary.
+                        We’ve received your enquiry. Our team will contact you shortly with the next steps
+                        for teaching in Vietnam (and what you’ll need for the visa/immigration process).
                       </p>
                     </div>
                   ) : (
@@ -230,7 +233,7 @@ const Home03 = () => {
                               color: "#111",
                             }}
                           >
-                            Let’s Start Planning Your Trip
+                            Start Your Vietnam Teaching Application
                           </h1>
                           <p
                             style={{
@@ -238,19 +241,22 @@ const Home03 = () => {
                               fontSize: "16px",
                               color: "#555",
                               marginBottom: "30px",
-                              maxWidth: "700px",
+                              maxWidth: "760px",
                             }}
                           >
-                            Tell us about your dream Cape Town experience —
-                            when you’d like to visit, how many people are
-                            traveling, and what you’d love to see and do. Our
-                            travel team will send a tailored proposal shortly.
+                            Tell us a bit about you — your experience, whether you have a degree/TEFL,
+                            and when you’d like to move. We’ll reply with a clear plan and the best
+                            options for your profile.
                           </p>
                         </>
                       )}
 
                       <div className="form-inner" style={{ textAlign: "left" }}>
-                        <form id="contactform" noValidate="novalidate" onSubmit={handleSubmit}>
+                        <form
+                          id="contactform"
+                          noValidate="novalidate"
+                          onSubmit={handleSubmit}
+                        >
                           <div className="row">
                             {!loading && (
                               <>
@@ -277,25 +283,35 @@ const Home03 = () => {
                                     </p>
                                   )}
                                 </div>
+
                                 <div className="col-md-12">
                                   <textarea
                                     name="message"
                                     value={formData.message}
-                                    placeholder="Example: We’re visiting from Dubai for 7 days in February. We’d love private tours, luxury stays, and airport transfers."
+                                    placeholder="Example: I’m 28 from Johannesburg. I have (a degree / no degree). I can get a TEFL. I want to move in 2–3 months. Please advise on jobs, expected income, and the visa steps."
                                     onChange={handleChange}
                                     style={{ minHeight: "150px" }}
                                   ></textarea>
                                 </div>
+
                                 <div className="col-md-12" style={{ textAlign: "left" }}>
                                   <button
                                     type="submit"
                                     className="sc-button loadmore style fl-button pri-3"
                                     style={{ marginTop: "15px" }}
                                   >
-                                    <span>Send My Travel Request</span>
+                                    <span>Send My Application</span>
                                   </button>
                                 </div>
                               </>
+                            )}
+
+                            {loading && (
+                              <div className="col-md-12" style={{ textAlign: "left" }}>
+                                <p style={{ fontSize: "16px", color: "#555" }}>
+                                  Sending your details...
+                                </p>
+                              </div>
                             )}
                           </div>
                         </form>
@@ -309,9 +325,9 @@ const Home03 = () => {
         </div>
       </div>
 
-      {/* 🧭 FAQ Section */}
+      {/* ❓ FAQ Section */}
       <Section>
-        <Title>Everything You Need To Know</Title>
+        <Title>Frequently Asked Questions</Title>
         <div className="container">
           <div className="flat-accordion2">
             {faqData.map((item, index) => (

@@ -1,336 +1,347 @@
-import React, { Suspense } from "react";
-import { Helmet } from "react-helmet";
+import React, { useState, Fragment, useEffect, Suspense } from "react";
 import styled, { createGlobalStyle } from "styled-components";
+import { Helmet } from "react-helmet";
 import Header from "../components/header/Header";
+import Slider from "../components/slider/Slider";
+import heroSliderData from "../assets/fake-data/data-slider-3"; // swap to Vietnam/teaching images if you have them
+import ImageBar from "../components/ImageBar";
+import Packages from "../components/Packages"; // ideally rename to Programs later, but not required
+import TestimonialCarousel from "../components/TestimonialCarousel";
 import Footer from "../components/footer/Footer";
+import emailjs from "emailjs-com";
 import { Accordion } from "react-bootstrap-accordion";
 
-import backgroundImage from "../assets/images/item-background/benz.jpg";
-import { FaWhatsapp } from "react-icons/fa";
-
-const TestimonialCarousel = React.lazy(() =>
-  import("../components/TestimonialCarousel")
-);
-const Cars4Hire = React.lazy(() =>
-  import("../components/Cars4hire")
-);
-const BudgetCars4Hire = React.lazy(() =>
-  import("../components/BudgetCars")
-);
-
-/* GLOBAL TYPOGRAPHY */
+// ✨ Global luxury typography
 const GlobalStyle = createGlobalStyle`
-  body { 
-    font-family: 'Poppins', sans-serif; 
-    background: #fff;
-    color: #2a2a2a; 
-    line-height: 1.8; 
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #2a2a2a;
+    line-height: 1.8;
   }
-  h1,h2,h3 {
+
+  h1, h2, h3 {
     font-family: 'Playfair Display', serif;
     color: #111;
   }
 `;
 
-/* EMERALD CTA BLOCK */
-const EmeraldBlock = styled.div`
-  background: linear-gradient(135deg, #0b5b33 0%, #063e23 100%);
-  color: white;
-  border-radius: 18px;
-  padding: 50px 45px;
-  margin: 60px 0;
-  text-align: center;
-  box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+// ✨ Styled sections
+const Section = styled.section`
+  padding: 80px 0;
 `;
 
-const EmeraldTitle = styled.h2`
-  font-size: 36px;
-  font-weight: 700;
-  color: #fff;
-`;
-
-const EmeraldSub = styled.p`
-  font-size: 19px;
-  opacity: .95;
-  margin-bottom: 26px;
-  color: #fff;
-`;
-
-const WhatsAppButton = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #111;
-  padding: 15px 42px;
-  color: #fff !important;
-  font-weight: 600;
-  border-radius: 14px;
-  text-decoration: none;
-  font-size: 19px;
-  transition: 0.3s ease;
-  &:hover { background: #222; }
-`;
-
-const SectionTitle = styled.h2`
+const Title = styled.h2`
   font-size: 34px;
   font-weight: 700;
-  margin: 40px 0 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #111;
 `;
 
-const HighlightText = styled.span`
-  color: #d4af37;
-  font-weight: 600;
+const Subtitle = styled.p`
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 30px auto;
+  font-size: 17px;
+  color: #555;
 `;
 
 const BulletList = styled.ul`
-  list-style: none; padding: 0; margin-bottom: 35px;
+  list-style: none;
+  padding: 0;
+  max-width: 760px;
+  margin: 0 auto 40px auto;
+  text-align: left;
+
   li {
-    font-size: 18px;
-    padding-left: 26px;
-    margin: 10px 0;
     position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    color: #333;
+
     &::before {
       content: "•";
-      color: #d4af37;
-      font-size: 24px;
-      position: absolute; left: 0; top: -2px;
-    }
-  }
-`;
-
-/* FAQ STYLES — SAME AS ACTIVITIES PAGE */
-const FAQSectionWrapper = styled.div`
-  margin: 60px 0;
-`;
-
-const FAQAccordionWrapper = styled.div`
-  .accordion {
-    border: none !important;
-  }
-  .accordion-title {
-    background: #f7f7f7 !important;
-    padding: 18px 20px !important;
-    font-weight: 600;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    border: 1px solid #eee;
-    transition: 0.3s ease;
-  }
-  .accordion-title:hover {
-    background: #f0f0f0 !important;
-  }
-  .accordion-body {
-    padding: 20px 22px !important;
-    background: #fff;
-    border-left: 3px solid #0b5b33;
-    border-radius: 0 0 12px 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-    margin-top: -10px;
-    margin-bottom: 18px;
-    font-size: 16px;
-    color: #444;
-  }
-`;
-
-/* VEHICLE GUIDE */
-const VehicleGuide = styled.div`
-  background: linear-gradient(135deg, #0b5b33, #063e23);
-  color: white;
-  border-radius: 16px;
-  padding: 40px 35px;
-  margin: 60px 0;
-`;
-
-const VehicleGuideTitle = styled.h3`
-  font-size: 30px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 20px;
-`;
-
-const GuideRow = styled.div`
-  display: flex; justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.18);
-  &:last-child { border-bottom: none; }
-  span:first-child { opacity: 0.85; }
-  span:last-child { font-weight: 600; }
-`;
-
-/* INCLUDED BOX */
-const IncludedBox = styled.div`
-  background: #fff;
-  border-radius: 14px;
-  padding: 32px;
-  margin-bottom: 60px;
-  border: 1px solid #e9e6df;
-`;
-
-const IncludedTitle = styled.h3`
-  font-size: 28px;
-  font-weight: 700;
-  color: #111;
-  margin-bottom: 16px;
-`;
-
-const IncludedList = styled.ul`
-  list-style: none; padding: 0;
-  li {
-    font-size: 17px;
-    margin: 10px 0;
-    padding-left: 28px;
-    position: relative;
-    &::before {
-      content: "✓";
-      color: #0b5b33;
-      font-weight: 700;
       position: absolute;
       left: 0;
+      color: #d4af37;
+      font-size: 20px;
     }
   }
 `;
 
-const AirportTransfers = () => {
-  /* FAQ CONTENT (SEO-RICH) */
-  const faqs = [
-    {
-      title: "How much does a private chauffeur cost in Cape Town?",
-      text: "Rates depend on the vehicle class and number of hours. Most travellers book 4–10 hours per day. Luxury vehicles like the Mercedes S-Class are naturally higher, while the Mercedes C-Class is ideal for couples. All bookings include fuel, insurance, unlimited stops and concierge support."
-    },
-    {
-      title: "Is a private driver safer than renting a car?",
-      text: "Yes. With a professional chauffeur, you avoid unfamiliar roads, strict speed zones, mountain passes, night driving and parking challenges. Your driver handles navigation, safety and timing — so you can relax completely."
-    },
-    {
-      title: "Can my chauffeur help plan my itinerary?",
-      text: "Absolutely. We assist with restaurant bookings, wine tastings, tour planning, timing each attraction and recommending the best scenic routes. Most travellers rely on us as their on-the-ground concierge."
-    },
-    {
-      title: "What areas do you service?",
-      text: "We cover the entire Cape: Cape Town, Camps Bay, Stellenbosch, Franschhoek, Hermanus, Cape Point, Constantia, Blouberg, Somerset West and more. Long-distance travel is also available."
-    }
-  ];
+const Home03 = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    message: "",
+    serviceType: "Vietnam Teaching + Visa Support Enquiry",
+    email: "",
+  });
 
-  /* JSON-LD SCHEMA */
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({
-      "@type": "Question",
-      "name": f.title,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": f.text
-      }
-    }))
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  // Calendly integration
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => document.body.removeChild(script);
+  }, []);
+
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(formData.email)) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+
+    setFormError("");
+    setLoading(true);
+
+    emailjs
+      .send("service_ptqtluk", "template_uyicl9l", formData, "apNJP_9sXnff2q82W")
+      .then(() => setFormSubmitted(true))
+      .catch((error) => console.log("Email error:", error))
+      .finally(() => setLoading(false));
   };
+
+  const faqData = [
+    {
+      key: "0",
+      title: "How much can I earn teaching English in Vietnam?",
+      text:
+        "Many South Africans earn around R50,000–R70,000+ per month depending on experience, hours, location, and the school. We’ll match you with roles that fit your goals and help you understand the full pay structure before you sign anything.",
+    },
+    {
+      key: "1",
+      title: "Do I need a degree or teaching experience?",
+      text:
+        "Not always. Requirements depend on the school and visa pathway. Some roles prefer a degree, while others accept strong English ability plus a TEFL certificate. We’ll guide you on the best route based on your profile.",
+    },
+    {
+      key: "2",
+      title: "Do you handle the work visa and immigration process?",
+      text:
+        "Yes — we assist with the step-by-step immigration process (documents, school paperwork, and the correct visa/work permit guidance). You’ll know exactly what you need, when you need it, and how to get it done correctly.",
+    },
+    {
+      key: "3",
+      title: "How long does the process take?",
+      text:
+        "Timelines vary depending on documents and school start dates. During your consultation we’ll map out a clear timeline and checklist so you can plan your move confidently.",
+    },
+    {
+      key: "4",
+      title: "Where will I live and will you help with accommodation?",
+      text:
+        "We can advise on safe, popular expat areas and help you plan your first month (where to stay, how to set up SIM/banking, and what to expect in your city). Many teachers start with short-term accommodation and then choose a longer lease once settled.",
+    },
+  ];
 
   return (
     <div className="home-3">
       <GlobalStyle />
-      
       <Helmet>
-        <title>Luxury Chauffeur Hire & Private Driver Service | Cape Town</title>
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <title>Teach English in Vietnam | South Africans Earn R60k+ Monthly + Visa Support</title>
+        <meta
+          name="description"
+          content="South Africans wanted: teach English in Vietnam and earn around R60,000+ per month. We help with job placement, TEFL guidance, visa & immigration support, and relocation planning."
+        />
+        <meta
+          property="og:title"
+          content="Teach English in Vietnam | South Africans Earn R60k+ Monthly"
+        />
+        <meta
+          property="og:description"
+          content="Get placed with reputable schools in Vietnam. Visa & immigration guidance included, plus relocation support so you can move with confidence."
+        />
+        <meta
+          property="og:image"
+          content="https://www.yourdomain.com/your-cover-image.jpg"
+        />
+        <meta property="og:url" content="https://www.yourdomain.com" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
       <Header />
+      <Slider data={heroSliderData} />
+      <ImageBar />
 
-      {/* HERO */}
-      <section
-        style={{
-          background: `url(${backgroundImage}) center/cover no-repeat`,
-          height: "70vh",
-        }}
-      >
-        <div className="overlay"></div>
-      </section>
-
-      <div className="themesflat-container">
-
-        {/* CTA */}
-        <EmeraldBlock>
-          <EmeraldTitle>Private Chauffeur Service in Cape Town</EmeraldTitle>
-          <EmeraldSub>Your Time. Your Pace. Your Private Driver.</EmeraldSub>
-          <WhatsAppButton href="https://wa.link/r5z0sb" target="_blank">
-            <FaWhatsapp size={22} /> Chat on WhatsApp
-          </WhatsAppButton>
-        </EmeraldBlock>
-
-        <SectionTitle>
-          Why Travelers Choose <HighlightText>Us</HighlightText>
-        </SectionTitle>
+      {/* 🇻🇳 Intro Section */}
+      <Section>
+        <Title>Teach English in Vietnam & Earn Around R60,000+ Per Month</Title>
+        <Subtitle>
+          We help South Africans get placed in reputable English teaching roles in Vietnam — with support
+          for TEFL, immigration paperwork, and relocation planning. No confusion. No guesswork. Just a clear
+          step-by-step path to working legally and earning well.
+        </Subtitle>
 
         <BulletList>
-          <li>Professional, discreet & highly experienced drivers</li>
-          <li>Luxury vehicles detailed & sanitized daily</li>
-          <li>Smooth, relaxed driving — no rushing</li>
-          <li>Restaurant & itinerary planning included</li>
-          <li>Photography assistance available</li>
+          <li>Job placement support with reputable schools</li>
+          <li>Guidance on TEFL certification (fast + affordable options)</li>
+          <li>Visa & immigration process assistance (documents + steps)</li>
+          <li>Relocation support: safe areas, cost of living, settling in</li>
         </BulletList>
 
-        <Suspense fallback={<div style={{ height: 300 }} />}>
+        <Suspense fallback={<div>Loading testimonials...</div>}>
           <TestimonialCarousel />
         </Suspense>
 
-        {/* GUIDE */}
-        <VehicleGuide>
-          <VehicleGuideTitle>Which Vehicle Is Best for You?</VehicleGuideTitle>
-          <GuideRow><span>VIP / CEO Transfer</span><span>Mercedes S-Class</span></GuideRow>
-          <GuideRow><span>Executive</span><span>Mercedes E-Class</span></GuideRow>
-          <GuideRow><span>Solo / Couples</span><span>Mercedes C-Class</span></GuideRow>
-          <GuideRow><span>3–6 Guests</span><span>Mercedes V-Class</span></GuideRow>
-          <GuideRow><span>6–9 Guests</span><span>Hyundai Staria</span></GuideRow>
-        </VehicleGuide>
+        <Packages />
+      </Section>
 
-        {/* Cars */}
-        <Suspense fallback={<div style={{ height: 300 }} />}>
-          <Cars4Hire />
-        </Suspense>
+      {/* 📨 Contact Form */}
+      <div className="tf-section tf-item-details">
+        <div className="container">
+          <div className="row">
+            <div className="col-md-12">
+              <div className="content-center">
+                <div className="sc-item-details">
+                  {formSubmitted ? (
+                    <div className="thank-you-message" style={{ textAlign: "left" }}>
+                      <h2
+                        style={{
+                          fontFamily: "Playfair Display, serif",
+                          color: "#111",
+                        }}
+                      >
+                        You’re In!
+                      </h2>
+                      <p style={{ fontSize: "16px", color: "#444" }}>
+                        We’ve received your enquiry. Our team will contact you shortly with the next steps
+                        for teaching in Vietnam (and what you’ll need for the visa/immigration process).
+                      </p>
+                    </div>
+                  ) : (
+                    <Fragment>
+                      {!loading && (
+                        <>
+                          <h1
+                            className="tf-title-heading ct style-2 fs-30 mg-bt-10"
+                            style={{
+                              textAlign: "left",
+                              fontFamily: "Playfair Display, serif",
+                              color: "#111",
+                            }}
+                          >
+                            Start Your Vietnam Teaching Application
+                          </h1>
+                          <p
+                            style={{
+                              textAlign: "left",
+                              fontSize: "16px",
+                              color: "#555",
+                              marginBottom: "30px",
+                              maxWidth: "760px",
+                            }}
+                          >
+                            Tell us a bit about you — your experience, whether you have a degree/TEFL,
+                            and when you’d like to move. We’ll reply with a clear plan and the best
+                            options for your profile.
+                          </p>
+                        </>
+                      )}
 
-        <IncludedBox>
-          <IncludedTitle>Your Chauffeur Service Includes:</IncludedTitle>
-          <IncludedList>
-            <li>Professional private driver</li>
-            <li>Fuel, tolls & insurance included</li>
-            <li>Unlimited stops within booked hours</li>
-            <li>Vehicle cleaned before every journey</li>
-            <li>Concierge support & reservations</li>
-          </IncludedList>
-        </IncludedBox>
+                      <div className="form-inner" style={{ textAlign: "left" }}>
+                        <form
+                          id="contactform"
+                          noValidate="novalidate"
+                          onSubmit={handleSubmit}
+                        >
+                          <div className="row">
+                            {!loading && (
+                              <>
+                                <div className="col-md-6">
+                                  <input
+                                    type="text"
+                                    name="name"
+                                    value={formData.name}
+                                    placeholder="Your Full Name"
+                                    onChange={handleChange}
+                                  />
+                                </div>
+                                <div className="col-md-6">
+                                  <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    placeholder="Your Email Address"
+                                    onChange={handleChange}
+                                  />
+                                  {formError && (
+                                    <p style={{ color: "red", fontSize: "14px" }}>
+                                      {formError}
+                                    </p>
+                                  )}
+                                </div>
 
-        <Suspense fallback={<div style={{ height: 300 }} />}>
-          <BudgetCars4Hire />
-        </Suspense>
+                                <div className="col-md-12">
+                                  <textarea
+                                    name="message"
+                                    value={formData.message}
+                                    placeholder="Example: I’m 28 from Johannesburg. I have (a degree / no degree). I can get a TEFL. I want to move in 2–3 months. Please advise on jobs, expected income, and the visa steps."
+                                    onChange={handleChange}
+                                    style={{ minHeight: "150px" }}
+                                  ></textarea>
+                                </div>
 
-        {/* FAQ SECTION */}
-        <SectionTitle>Frequently Asked Questions</SectionTitle>
+                                <div className="col-md-12" style={{ textAlign: "left" }}>
+                                  <button
+                                    type="submit"
+                                    className="sc-button loadmore style fl-button pri-3"
+                                    style={{ marginTop: "15px" }}
+                                  >
+                                    <span>Send My Application</span>
+                                  </button>
+                                </div>
+                              </>
+                            )}
 
-        <FAQSectionWrapper>
-          <FAQAccordionWrapper>
-            {faqs.map((f, i) => (
-              <Accordion key={i} title={f.title}>
-                <p>{f.text}</p>
+                            {loading && (
+                              <div className="col-md-12" style={{ textAlign: "left" }}>
+                                <p style={{ fontSize: "16px", color: "#555" }}>
+                                  Sending your details...
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </form>
+                      </div>
+                    </Fragment>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ❓ FAQ Section */}
+      <Section>
+        <Title>Frequently Asked Questions</Title>
+        <div className="container">
+          <div className="flat-accordion2">
+            {faqData.map((item, index) => (
+              <Accordion key={index} title={item.title}>
+                <p>{item.text}</p>
               </Accordion>
             ))}
-          </FAQAccordionWrapper>
-        </FAQSectionWrapper>
-
-        {/* CTA BOTTOM */}
-        <EmeraldBlock>
-          <EmeraldTitle>Ready to Reserve Your Chauffeur?</EmeraldTitle>
-          <EmeraldSub>Availability is limited — especially weekends & travel season.</EmeraldSub>
-          <WhatsAppButton href="https://wa.link/r5z0sb" target="_blank">
-            <FaWhatsapp size={22} /> Check Availability Now
-          </WhatsAppButton>
-        </EmeraldBlock>
-
-      </div>
+          </div>
+        </div>
+      </Section>
 
       <Footer />
     </div>
   );
 };
 
-export default AirportTransfers;
+export default Home03;
